@@ -14,15 +14,22 @@ public class Main {
 
 	static void run (boolean[][] iBoard) {
 		boolean[][] board = iBoard.clone();
-		System.out.println("Juega poniendo las coordenadas separadas por espacio\n(ej. '2 3')");
+		clearScreen();
+		System.out.println("\nJuega poniendo las coordenadas separadas por espacio\n(ej. '2 3')");
 		while (true) {
 			String b = makePrintableBoard(board);
 			System.out.println("\n"+ b);
 			System.out.print("\n > ");
 			int[] usrPlay = getUsrIn();
+			clearScreen();
 			if (validIn(usrPlay, board)) board = play(board, usrPlay);
 			else System.out.print("Entrada fuera de rango");
 		}
+	}
+
+	public static void clearScreen() {  
+	    System.out.print("\033[H\033[2J");
+    	System.out.flush();
 	}
 
 	static String makePrintableBoard (boolean[][] b) {
